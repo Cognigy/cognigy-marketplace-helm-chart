@@ -112,9 +112,10 @@ Follow the below instructions to install the chart:
             oci://cognigy.azurecr.io/helm/marketplace-server-backend
         ```
 
-   3. Alternatively, you can install it from the local chart (not recommended):
+   3. Alternatively, you can install it from the local chart (not recommended). Fetch the chart dependencies first, using the registry login from step 1:
 
         ```bash
+        helm dependency build .
         helm upgrade --install marketplace \
             --namespace TARGET_NAMESPACE --create-namespace \
             --version HELM_CHART_VERSION \
@@ -147,9 +148,10 @@ helm upgrade --install marketplace \
     oci://cognigy.azurecr.io/helm/marketplace-server-backend
 ```
 
-The same can be achieved by downloading the new chart files, unzipping the files locally and running following command (not recommended) in the uncompressed files' directory:
+The same can be achieved by downloading the new chart files, unzipping the files locally and running following commands (not recommended) in the uncompressed files' directory, after logging into the Cognigy helm registry as described in [Installing the Chart](#installing-the-chart):
 
 ```bash
+helm dependency build .
 helm upgrade --install marketplace \
     --namespace TARGET_NAMESPACE --create-namespace \
     --version HELM_CHART_VERSION \

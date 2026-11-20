@@ -37,3 +37,9 @@ resources:
   limits:
     cpu: 400m
     memory: 300M
+## OpenTelemetry: set enabled and your collector endpoint (OTLP/HTTP, port 4318)
+##
+tracing:
+  openTelemetry:
+    enabled: false
+    endpoint: ""

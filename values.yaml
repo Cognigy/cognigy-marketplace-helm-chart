@@ -16,7 +16,7 @@ replicaCount: 3
 ##
 image:
   repository: cognigy.azurecr.io/marketplace-server-backend
-  tag: "118"
+  tag: "163"
   pullPolicy: IfNotPresent
   imagePullSecret: cognigy-registry-token
 
@@ -73,6 +73,16 @@ configmap:
   ## Limitation for text payloads, default 2MB
   # HTTP_TEXT_BODY_LIMIT: ""
 
+tracing:
+  openTelemetry:
+    enabled: false
+    ## Collector base URL, e.g. http://otel-collector:4318. Required when enabled
+    endpoint: ""
+    sampler: ""
+    ## Sampling ratio 0.0 - 1.0, defaults to "1.0"
+    samplerArg: ""
+    ## e.g. DEPLOYMENT_ENVIRONMENT, OTEL_METRIC_EXPORT_INTERVAL, OTEL_EXPORTER_OTLP_HEADERS
+    extraEnvVars: []
 ## Kubernetes service type and other configurations
 ##
 service:

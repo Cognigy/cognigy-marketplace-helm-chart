@@ -29,6 +29,10 @@ spec:
         - name: {{ .Chart.Name }}
           image: "{{ .Values.image.repository }}:{{ .Values.image.tag | default .Chart.AppVersion }}"
           imagePullPolicy: {{ .Values.image.pullPolicy }}
+          env:
+            - name: OTEL_ENABLED
+              value: {{ (dig "openTelemetry" "enabled" false (.Values.tracing | default dict)) | toString | quote }}
+            {{- include "cognigy-common.telemetry.otel.env" (dict "context" $ "serviceName" "marketplace-server-backend") | nindent 12 }}
           envFrom:
             - configMapRef:
                 name: {{ include "cognigy-marketplace.fullname" . }}

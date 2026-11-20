@@ -26,7 +26,6 @@ Session.vim
 ## Chart dependencies
 **/charts/*.tgz
 values-custom.yaml
-Chart.lock
 
 .history
 values-local.yaml

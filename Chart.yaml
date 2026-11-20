@@ -1,8 +1,11 @@
 # Copyright Cognigy GmbH. All Rights Reserved.
 
 apiVersion: v2
-appVersion: "1.43.0"
-dependencies: []
+appVersion: "1.44.0"
+dependencies:
+  - name: cognigy-common
+    version: "0.5.0"
+    repository: "oci://cognigy.azurecr.io/charts"
 deprecated: false
 description: A Helm chart to deploy the Cognigy.AI Marketplace
 home: https://cognigy.com
@@ -23,4 +26,4 @@ name: cognigy-marketplace
 sources:
   - https://github.com/Cognigy/cognigy-marketplace-helm-chart
 type: application
-version: "1.43.0"
+version: "1.44.0"
