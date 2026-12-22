@@ -16,7 +16,7 @@ replicaCount: 3
 ##
 image:
   repository: cognigy.azurecr.io/marketplace-server-backend
-  tag: "163"
+  tag: "188@sha256:9e9d8ccb7492e96c7bb0101d680d688a22f493d92d4d50f9a677f4084f5cb056"
   pullPolicy: IfNotPresent
   imagePullSecret: cognigy-registry-token
 
